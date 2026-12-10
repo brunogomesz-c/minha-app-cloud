@@ -5,8 +5,8 @@ ITENS = {}
 
 @app.route("/health", methods=["GET"])
 def health():
-    # Substitua 0000 pelos 4 ultimos digitos da sua matricula
-    return jsonify({"status": "ok", "aluno_id": "aluno-0000"}), 200
+    # Substitua 0026 pelos 4 ultimos digitos da sua matricula
+    return jsonify({"status": "ok", "aluno_id": "aluno-0026"}), 200
 
 @app.route("/itens/<item_id>", methods=["PUT"])
 def upsert_item(item_id):

@@ -15,15 +15,15 @@
 > 
 < HTTP/1.1 200 OK
 < Server: Werkzeug/3.1.9 Python/3.12.3
-< Date: Thu, 10 Dec 2026 23:39:54 GMT
+< Date: Thu, 10 Dec 2026 23:48:05 GMT
 < Content-Type: application/json
 < Content-Length: 40
 < Connection: close
 < 
 { [40 bytes data]
-100    40  100    40    0     0   8537      0 --:--:-- --:--:-- --:--:-- 10000
+100    40  100    40    0     0   7122      0 --:--:-- --:--:-- --:--:--  8000
 * Closing connection
-{"aluno_id":"aluno-0000","status":"ok"}
+{"aluno_id":"aluno-0026","status":"ok"}
 === curl -v PUT invalido ===
 * Host localhost:8080 was resolved.
 * IPv6: ::1
@@ -44,13 +44,13 @@
 } [2 bytes data]
 < HTTP/1.1 400 BAD REQUEST
 < Server: Werkzeug/3.1.9 Python/3.12.3
-< Date: Thu, 10 Dec 2026 23:40:30 GMT
+< Date: Thu, 10 Dec 2026 23:48:51 GMT
 < Content-Type: application/json
 < Content-Length: 36
 < Connection: close
 < 
 { [36 bytes data]
-100    38  100    36  100     2   7138    396 --:--:-- --:--:-- --:--:--  9500
+100    38  100    36  100     2   8007    444 --:--:-- --:--:-- --:--:--  9500
 * Closing connection
 {"erro":"campo 'nome' obrigatorio"}
 === curl -v PUT valido ===
@@ -73,12 +73,12 @@
 } [19 bytes data]
 < HTTP/1.1 200 OK
 < Server: Werkzeug/3.1.9 Python/3.12.3
-< Date: Thu, 10 Dec 2026 23:41:14 GMT
+< Date: Thu, 10 Dec 2026 23:49:37 GMT
 < Content-Type: application/json
 < Content-Length: 29
 < Connection: close
 < 
 { [29 bytes data]
-100    48  100    29  100    19   7667   5023 --:--:-- --:--:-- --:--:-- 16000
+100    48  100    29  100    19   3375   2211 --:--:-- --:--:-- --:--:--  6000
 * Closing connection
 {"id":"1","nome":"Sensor-A"}
