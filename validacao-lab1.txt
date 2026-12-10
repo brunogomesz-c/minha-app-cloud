@@ -15,13 +15,13 @@
 > 
 < HTTP/1.1 200 OK
 < Server: Werkzeug/3.1.9 Python/3.12.3
-< Date: Thu, 10 Dec 2026 23:29:16 GMT
+< Date: Thu, 10 Dec 2026 23:39:54 GMT
 < Content-Type: application/json
 < Content-Length: 40
 < Connection: close
 < 
 { [40 bytes data]
-100    40  100    40    0     0   9313      0 --:--:-- --:--:-- --:--:-- 10000
+100    40  100    40    0     0   8537      0 --:--:-- --:--:-- --:--:-- 10000
 * Closing connection
 {"aluno_id":"aluno-0000","status":"ok"}
 === curl -v PUT invalido ===
@@ -44,13 +44,13 @@
 } [2 bytes data]
 < HTTP/1.1 400 BAD REQUEST
 < Server: Werkzeug/3.1.9 Python/3.12.3
-< Date: Thu, 10 Dec 2026 23:29:57 GMT
+< Date: Thu, 10 Dec 2026 23:40:30 GMT
 < Content-Type: application/json
 < Content-Length: 36
 < Connection: close
 < 
 { [36 bytes data]
-100    38  100    36  100     2   8935    496 --:--:-- --:--:-- --:--:-- 12666
+100    38  100    36  100     2   7138    396 --:--:-- --:--:-- --:--:--  9500
 * Closing connection
 {"erro":"campo 'nome' obrigatorio"}
 === curl -v PUT valido ===
@@ -73,12 +73,12 @@
 } [19 bytes data]
 < HTTP/1.1 200 OK
 < Server: Werkzeug/3.1.9 Python/3.12.3
-< Date: Thu, 10 Dec 2026 23:30:38 GMT
+< Date: Thu, 10 Dec 2026 23:41:14 GMT
 < Content-Type: application/json
 < Content-Length: 29
 < Connection: close
 < 
 { [29 bytes data]
-100    48  100    29  100    19   7865   5153 --:--:-- --:--:-- --:--:-- 16000
+100    48  100    29  100    19   7667   5023 --:--:-- --:--:-- --:--:-- 16000
 * Closing connection
 {"id":"1","nome":"Sensor-A"}
