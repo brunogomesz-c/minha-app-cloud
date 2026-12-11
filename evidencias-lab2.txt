@@ -1,0 +1,30 @@
+Evidencias — Tarefa do Modulo 4.3: Teste Automatizado e CI (Lab 2)
+Aluno: aluno-0026
+Repositorio: https://github.com/brunogomesz-c/minha-app-cloud (branch main)
+Arquivos: test_app.py e .github/workflows/ci.yml
+Workflow: CI-Nuvem (on: push, pull_request; ubuntu-latest; Python 3.11; pip install flask pytest; pytest -v)
+
+1) EXECUCAO COM FALHA (intencional) — GitHub Actions, execucao no. 1
+Data/hora: 10/12/2026, 21h07 (GMT-3)
+Commit: 024dabe — "Lab 2: adiciona workflow CI-Nuvem (.github/workflows/ci.yml)"
+Link: https://github.com/brunogomesz-c/minha-app-cloud/actions/runs/48678677690
+Job: validar-api — Failure, 11s
+Log (pytest -v):
+  test_app.py::test_health_endpoint FAILED [100%]
+  E  AssertionError: assert 'aluno-0026' == 'aluno-9999'
+  E   - aluno-9999
+  E   + aluno-0026
+  FAILED test_app.py::test_health_endpoint - AssertionError: assert 'aluno-0026' == 'aluno-9999'
+  1 failed in 0.13s
+  Error: Process completed with exit code 1.
+A falha foi provocada de proposito no teste (aluno_id esperado "aluno-9999") para provar que a CI barra o codigo quebrado.
+
+2) EXECUCAO VERDE (apos a correcao) — GitHub Actions, execucao no. 2
+Data/hora: 10/12/2026, 21h09 (GMT-3)
+Commit: b08be8a — "Lab 2: corrige test_app.py para aluno-0026 (teste verde)"
+Link: https://github.com/brunogomesz-c/minha-app-cloud/actions/runs/48679101329
+Job: validar-api — Success, 6s
+Log (pytest -v):
+  test_app.py::test_health_endpoint PASSED [100%]
+  1 passed in 0.06s
+Correcao: aluno_id esperado alterado de "aluno-9999" para "aluno-0026".
