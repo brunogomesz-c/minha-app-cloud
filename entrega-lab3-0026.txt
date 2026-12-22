@@ -1,0 +1,162 @@
+Tarefa do Modulo 4.4: Conteiner da API (Lab 3) - aluno-0026
+
+=== Dockerfile ===
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py .
+RUN useradd --create-home appuser
+USER appuser
+EXPOSE 8080
+CMD ["python", "app.py"]
+
+=== .dockerignore ===
+.git
+.github
+venv
+__pycache__
+*.py[cod]
+.env
+*.log
+
+=== requirements.txt ===
+Flask==3.1.3
+
+=== docker build -t minha-app-cloud:0026-v1 . ===
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 247B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 1.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 91B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#4 resolve docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 0.0s done
+#4 ...
+
+#5 [internal] load build context
+#5 transferring context: 737B done
+#5 DONE 0.1s
+
+#4 [1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#4 sha256:7e491ac8ab84d7386bdafa69ec97ad3503f4e0f958386f3b4174afb4d3ed9158 0B / 248B 0.2s
+#4 sha256:7e491ac8ab84d7386bdafa69ec97ad3503f4e0f958386f3b4174afb4d3ed9158 248B / 248B 0.3s done
+#4 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 0B / 12.13MB 0.2s
+#4 sha256:a60f705b6f2be224b2b7e953f0ca53465e9738ff1e549a65b77864c3252bdfcd 0B / 1.25MB 0.2s
+#4 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 0B / 29.93MB 0.2s
+#4 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 2.10MB / 12.13MB 0.5s
+#4 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 12.13MB / 12.13MB 0.6s
+#4 sha256:a60f705b6f2be224b2b7e953f0ca53465e9738ff1e549a65b77864c3252bdfcd 1.25MB / 1.25MB 0.4s done
+#4 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 2.10MB / 29.93MB 0.5s
+#4 sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 12.13MB / 12.13MB 0.6s done
+#4 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 27.26MB / 29.93MB 0.8s
+#4 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 29.93MB / 29.93MB 0.8s done
+#4 extracting sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b
+#4 extracting sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 1.4s done
+#4 DONE 2.4s
+
+#4 [1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#4 extracting sha256:a60f705b6f2be224b2b7e953f0ca53465e9738ff1e549a65b77864c3252bdfcd 0.1s done
+#4 DONE 2.6s
+
+#4 [1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#4 extracting sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964
+#4 extracting sha256:00bfd61f23e6dc859d54b11457108667a7c8e9714bb6d694d7b09b95d9da4964 0.7s done
+#4 DONE 3.3s
+
+#4 [1/6] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#4 extracting sha256:7e491ac8ab84d7386bdafa69ec97ad3503f4e0f958386f3b4174afb4d3ed9158 0.0s done
+#4 DONE 3.3s
+
+#6 [2/6] WORKDIR /app
+#6 DONE 0.7s
+
+#7 [3/6] COPY requirements.txt .
+#7 DONE 0.0s
+
+#8 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#8 2.586 Collecting Flask==3.1.3 (from -r requirements.txt (line 1))
+#8 2.664   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#8 2.689 Collecting blinker>=1.9.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 2.705   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#8 2.741 Collecting click>=8.1.3 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 2.756   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 2.780 Collecting itsdangerous>=2.2.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 2.797   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#8 2.831 Collecting jinja2>=3.1.2 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 2.847   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#8 2.944 Collecting markupsafe>=2.1.1 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 2.961   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#8 3.000 Collecting werkzeug>=3.1.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 3.016   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#8 3.044 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#8 3.078 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#8 3.095 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 3.114 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#8 3.130 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#8 3.147 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#8 3.163 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#8 3.193 Installing collected packages: markupsafe, itsdangerous, click, blinker, werkzeug, jinja2, Flask
+#8 3.793 Successfully installed Flask-3.1.3 blinker-1.9.0 click-8.5.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 werkzeug-3.1.9
+#8 3.795 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 3.928 
+#8 3.928 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#8 3.928 [notice] To update, run: pip install --upgrade pip
+#8 DONE 4.1s
+
+#9 [5/6] COPY app.py .
+#9 DONE 0.1s
+
+#10 [6/6] RUN useradd --create-home appuser
+#10 DONE 0.3s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 1.1s done
+#11 exporting manifest sha256:e36a2d90ff9bf12238c52f53581cc6ded359b41c3fa9dee0601e665d6780bd84 0.0s done
+#11 exporting config sha256:4505b755c351817d740f109e9cb00d2091a52cc6ad50853a16ecaf5ce1bbb9b5 0.0s done
+#11 exporting attestation manifest sha256:03d53327082e14e9ffaf327bc1384ff497cd704812beb9e8685b5497aa34a33e 0.0s done
+#11 exporting manifest list sha256:84c7aa3f00af3dabd7ff580e490977f46912116d346095d97d6792be6b394951 0.0s done
+#11 naming to docker.io/library/minha-app-cloud:0026-v1 done
+#11 unpacking to docker.io/library/minha-app-cloud:0026-v1
+#11 unpacking to docker.io/library/minha-app-cloud:0026-v1 0.4s done
+#11 DONE 1.6s
+
+=== docker history minha-app-cloud:0026-v1 ===
+IMAGE          CREATED              CREATED BY                                      SIZE      COMMENT
+84c7aa3f00af   About a minute ago   CMD ["python" "app.py"]                         0B        buildkit.dockerfile.v0
+<missing>      About a minute ago   EXPOSE 8080/tcp                                 0B        buildkit.dockerfile.v0
+<missing>      About a minute ago   USER appuser                                    0B        buildkit.dockerfile.v0
+<missing>      About a minute ago   RUN /bin/sh -c useradd --create-home appuser…   69.6kB    buildkit.dockerfile.v0
+<missing>      About a minute ago   COPY app.py . # buildkit                        12.3kB    buildkit.dockerfile.v0
+<missing>      About a minute ago   RUN /bin/sh -c pip install --no-cache-dir -r…   15.3MB    buildkit.dockerfile.v0
+<missing>      About a minute ago   COPY requirements.txt . # buildkit              12.3kB    buildkit.dockerfile.v0
+<missing>      About a minute ago   WORKDIR /app                                    8.19kB    buildkit.dockerfile.v0
+<missing>      3 days ago           CMD ["python3"]                                 0B        buildkit.dockerfile.v0
+<missing>      3 days ago           RUN /bin/sh -c set -eux;  for src in idle3 p…   16.4kB    buildkit.dockerfile.v0
+<missing>      3 days ago           RUN /bin/sh -c set -eux;   savedAptMark="$(a…   41.4MB    buildkit.dockerfile.v0
+<missing>      3 days ago           ENV PYTHON_SHA256=b5796915dc45ff745cfb4e990a…   0B        buildkit.dockerfile.v0
+<missing>      3 days ago           ENV PYTHON_VERSION=3.12.16                      0B        buildkit.dockerfile.v0
+<missing>      3 days ago           ENV GPG_KEY=7169605F62C751356D054A26A821E680…   0B        buildkit.dockerfile.v0
+<missing>      3 days ago           RUN /bin/sh -c set -eux;  apt-get update;  a…   4.79MB    buildkit.dockerfile.v0
+<missing>      3 days ago           ENV LANG=C.UTF-8                                0B        buildkit.dockerfile.v0
+<missing>      3 days ago           ENV PATH=/usr/local/bin:/usr/local/sbin:/usr…   0B        buildkit.dockerfile.v0
+<missing>      4 days ago           # debian.sh --arch 'amd64' out/ 'trixie' '@1…   88MB      debuerreotype 0.18
+
+=== docker run -d --name api-0026 -p 8080:8080 minha-app-cloud:0026-v1 ===
+=== docker ps ===
+CONTAINER ID   IMAGE                     COMMAND           CREATED          STATUS          PORTS                    NAMES
+cd1ba901099a   minha-app-cloud:0026-v1   "python app.py"   24 seconds ago   Up 23 seconds   0.0.0.0:8080->8080/tcp   api-0026
+
+=== curl http://localhost:8080/health ===
+{"aluno_id":"aluno-0026","status":"ok"}
+
+=== docker exec api-0026 whoami ===
+appuser
